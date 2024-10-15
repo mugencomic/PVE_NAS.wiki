@@ -2,12 +2,64 @@
 主要参考
 https://post.smzdm.com/p/a90w8kz7/[什么值得买这篇文章]
 ，仅为方便也将涉及的代码贴出来
+需注意，当下PVE8.2使用6.8的内核貌似有问题，在进行此操作前，考虑要不切换内核至6.5。再进行后续操作
 ----
-#用winSCP打开/etc/default/grub修改如下设置
->GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+#用winSCP打开/etc/default/grub找到这一行
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 #intel cpu 改为：
->GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on iommu=pt"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on iommu=pt"
 #amd cpu改为：
->GRUB_CMDLINE_LINUX_DEFAULT="quiet amd_iommu=on iommu=pt"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet amd_iommu=on iommu=pt"
+#更新grub
+update-grub
 ----
+
+----
+#用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
+vfio
+vfio_iommu_type1 
+vfio_pci
+vfio_virqfd
+----
+
+----
+#用winSCP打开/etc/modprobe.d/blacklist.conf，追加屏蔽的驱动
+#方可安装英伟达驱动，英特尔核显所需的直通驱动也同理，但我不太需要直通核显，有需要可翻阅原文
+blacklist nouveau
+blacklist nvidia
+----
+
+最后执行内核更新的命令，在前文提到的降内核版本也涉及此命令
+----
+#更新内核
+update-initramfs -k all -u
+----
+这个命令如果出错提示No /etc/kernel/proxmox-boot-uuids found，参考
+https://www.reddit.com/r/Proxmox/comments/1agjbvu/updateinitramfs_u_k_all_problem/[Reddit这个帖子]
+，需要将系统盘内核分区取消挂载更新再重新挂载，涉及命令如下
+----
+#查看分区表
+lsblk -o +FSTYPE
+#取消挂载
+umount /boot/efi
+#使用proxmox的boot工具来初始化，下面的XXXX为刚才输出的vfat格式对应的分区名字
+proxmox-boot-tool init /dev/XXXXXXXX
+#重新挂载
+mount -a
+#更新内核
+update-initramfs -k all -u
+----
+更新完内核可以重启一波
+
+----
+reboot
+----
+
+然后安装依赖
+----
+apt install build-essential dkms mdevctl 
+----
+
+
+
 
