@@ -25,4 +25,44 @@ wget -q -O /root/pve_source.tar.gz 'https://bbs.x86pi.cn/file/topic/2023-11-28/f
 #打开，以后也会用到
 /root/./pve_source
 ----
-根据提示更换软件源和订阅即可，我这里只有阿里云好用
+根据提示更换软件源和订阅即可，我这里只有阿里云好用。很多教程会使用中科大和清华源，此二者均需要GPG密钥否则会失败。若有需要可以自行查找
+用pve_source更新源简单快捷，实在没用就用以下方法替换源
+参考
+https://www.bilibili.com/read/cv31841352/[这里的语句]
+
+如果对Linux文本编辑不熟，使用winSCP之类的软件直接对文档进行windows式的编辑效率会高很多。留意bookworm是PVE8的底层系统Debian12的代号，其他教程这个代号不同的话则无法使用。
+----
+cat>/etc/apt/sources.list <<EOF 
+deb https://mirrors.huaweicloud.com/debian/ bookworm main non-free contrib 
+deb-src https://mirrors.huaweicloud.com/debian/ bookworm main non-free contrib 
+deb https://mirrors.huaweicloud.com/debian-security/ bookworm-security main 
+deb-src https://mirrors.huaweicloud.com/debian-security/ bookworm-security main 
+deb https://mirrors.huaweicloud.com/debian/ bookworm-updates main non-free contrib 
+deb-src https://mirrors.huaweicloud.com/debian/ bookworm-updates main non-free contrib 
+deb https://mirrors.huaweicloud.com/debian/ bookworm-backports main non-free contrib 
+deb-src https://mirrors.huaweicloud.com/debian/ bookworm-backports main non-free contrib 
+EOF
+#创建ceph源订阅列表
+nano /etc/apt/sources.list.d/ceph.list
+#编辑内容如下
+# deb https://enterprise.proxmox.com/debian/ceph-quincy bookworm enterprise 
+deb https://mirrors.ustc.edu.cn/proxmox/debian/ceph-quincy/ bookworm no-subscription
+#备份替换现有的ceph
+cp /usr/share/perl5/PVE/CLI/pveceph.pm /usr/share/perl5/PVE/CLI/pveceph.pm_back sed -i 's|http://download.proxmox.com|https://mirrors.ustc.edu.cn/proxmox|g' /usr/share/perl5/PVE/CLI/pveceph.pm
+----
+**IPV6修正、合并默认的分区*
+
+在pve_source工具中，还可以进行IPV6相关的修正，这对远程云游戏、远程访问媒体、BT等都有用，必须进行，按提示进行即可。
+此外，趁还没有开始下载镜像和建立任何虚拟机之前，顺便参考
+https://zhuanlan.zhihu.com/p/698090071[知乎这篇大教程的合并默认的分区 local 和 local-lvm]
+操作
+----
+#查看逻辑分区
+lvs
+#删除不要的lvm分区
+lvremove pve/data
+#将剩余空间并入pve/root
+lvextend -l +100%FREE -r pve/root
+----
+然后在图形界面上，数据中心-存储-删除local-lvm。然后调整local，允许存放所有类型的内容。
+
