@@ -1,0 +1,28 @@
+双显卡，其中一卡提供给windows打游戏，另一张计算卡使用vGPU分散来用，分别用于解码、AI人脸识别、TTS语音服务器等等。下挂NAS系统选择TrueNAS，因为PVE原生没有硬盘休眠且挂载非空盘麻烦，必然需要额外的NAS系统。
+
+
+安装PVE本身比较简单，8.2镜像为例，使用refus写盘制作U盘后一键即可完成。
+此时在主板上开启vt-d，Above 4G Decoding，关闭CSM。内存由于没法验证稳定性，超频最好保守点。
+要注意如果你使用了较老旧的主板，留意下主板纽扣电池可能已经没电。众所周知旧主板使用易失型储存BIOS，电池没电会使得主板时钟错误。这会导致PVE内即便校准了时间，Linux可能还会从BIOS读取时间导致时间错误。时间错误带来一系列问题就是获取软件源时证书过期而失败、以及频繁掉登录。这个问题一度卡住我半天来排查，因此建议老旧主板换一颗主板电池（主要纽扣电池也很便宜，和汽车钥匙通用）。
+假设你遇到了时间校准问题，参考
+http://weyo.me/pages/techs/linux-time-setting/[Linux 系统时间配置]
+----
+#设置硬件时钟 通用的设置格式：hwclock/clock --set --date=“月/日/年 时：分：秒”   
+ hwclock --set --date="09/17/2003 13:26:00"
+#硬件时钟与系统时钟同步
+ hwclock –hctosys
+----
+
+**第一步修改DNS以及换源*
+
+在图形界面中无法设置我主路由AdguardHome的DNS服务，DNS设为主路由的话会上不了网，因此直接填上运营商和8.8.4.4。
+换源借助
+https://bbs.x86pi.cn/thread?topicId=20[pve_source]
+的帮助，以下语句为省流，免去注册回复的麻烦
+----
+#一键安装
+wget -q -O /root/pve_source.tar.gz 'https://bbs.x86pi.cn/file/topic/2023-11-28/file/01ac88d7d2b840cb88c15cb5e19d4305b2.gz' && tar zxvf /root/pve_source.tar.gz 
+#打开，以后也会用到
+/root/./pve_source
+----
+根据提示更换软件源和订阅即可，我这里只有阿里云好用
