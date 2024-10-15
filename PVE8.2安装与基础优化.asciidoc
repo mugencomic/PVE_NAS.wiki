@@ -12,8 +12,9 @@ http://weyo.me/pages/techs/linux-time-setting/[Linux 系统时间配置]
 #硬件时钟与系统时钟同步
  hwclock –hctosys
 ----
+同时我建议在装系统前，插好所有的PCIE设备。否则后续增加PCIE设备时，因PCIE设备顺序问题，会导致原先虚拟网卡绑定的网口错位，获取不到IP，进而无法进入管理口等严重问题。
 
-**第一步修改DNS以及换源*
+*第一步修改DNS以及换源*
 
 在图形界面中无法设置我主路由AdguardHome的DNS服务，DNS设为主路由的话会上不了网，因此直接填上运营商和8.8.4.4。
 换源借助
@@ -50,7 +51,7 @@ deb https://mirrors.ustc.edu.cn/proxmox/debian/ceph-quincy/ bookworm no-subscrip
 #备份替换现有的ceph
 cp /usr/share/perl5/PVE/CLI/pveceph.pm /usr/share/perl5/PVE/CLI/pveceph.pm_back sed -i 's|http://download.proxmox.com|https://mirrors.ustc.edu.cn/proxmox|g' /usr/share/perl5/PVE/CLI/pveceph.pm
 ----
-**IPV6修正、合并默认的分区*
+*第二步IPV6修正、合并默认的分区*
 
 在pve_source工具中，还可以进行IPV6相关的修正，这对远程云游戏、远程访问媒体、BT等都有用，必须进行，按提示进行即可。
 此外，趁还没有开始下载镜像和建立任何虚拟机之前，顺便参考
