@@ -67,7 +67,17 @@ apt --fix-broken install
 #安装完后顺手重启
 reboot
 #重启后检查header状态
-dpkg -l |grep header
+dpkg -l |grep headers
+----
+
+结合
+https://www.bilibili.com/video/BV1NM4m1R7R1[B站视频]
+来操作的话接下来就到驱动安装环节，可以下载我仓库里的驱动文件，上传到/root文件目录，按照他所说的编译安装
+----
+#安装前先赋权，在winSCP右键点击驱动文件，在属性里赋权更快
+
+#安装完后检查是否挂上驱动
+nvidia-smi
 ----
 
 
