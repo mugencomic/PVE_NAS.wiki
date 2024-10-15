@@ -57,8 +57,19 @@ reboot
 
 然后安装依赖
 ----
-apt install build-essential dkms mdevctl 
+apt update
+apt install build-essential dkms mdevctl pve-headers
 ----
+
+一连装几个包可能会出现网络不好报错的情况中止安装，可以用这个命令接着装完
+----
+apt --fix-broken install
+#安装完后顺手重启
+reboot
+#重启后检查header状态
+dpkg -l |grep header
+----
+
 
 
 
