@@ -16,10 +16,11 @@ update-grub
 
 ----
 #用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
+#最后一行6.2及以上内核不需要
 vfio
 vfio_iommu_type1 
 vfio_pci
-vfio_virqfd
+vfio_virqfd 
 ----
 
 ----
