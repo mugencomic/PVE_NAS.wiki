@@ -28,7 +28,7 @@ wget -q -O /root/pve_source.tar.gz 'https://bbs.x86pi.cn/file/topic/2023-11-28/f
 参考
 https://www.bilibili.com/read/cv31841352/[这里的语句]
 
-如果对Linux文本编辑不熟，使用winSCP、FinalSHELL之类的软件直接对文档进行windows式的编辑效率会高很多。留意bookworm是PVE8的底层系统Debian12的代号，其他教程这个代号不同的话则无法使用。
+如果对Linux文本编辑不熟，使用winSCP之类的软件直接对文档进行windows式的编辑效率会高很多。留意bookworm是PVE8的底层系统Debian12的代号，其他教程这个代号不同的话则无法使用。
 ----
 cat>/etc/apt/sources.list <<EOF 
 deb https://mirrors.aliyun.com/debian/ bookworm main non-free non-free-firmware contrib
