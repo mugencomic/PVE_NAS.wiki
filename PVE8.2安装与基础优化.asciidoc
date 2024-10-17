@@ -64,3 +64,24 @@ lvextend -l +100%FREE -r pve/root
 ----
 然后在图形界面上，数据中心-存储-删除local-lvm。然后调整local，允许存放所有类型的内容。
 
+*第三步开启IOMMU、加载虚拟化模块*
+这一步是显卡直通、网卡各种硬件直通的前置条件
+----
+#用winSCP打开/etc/default/grub找到这一行
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+#intel cpu 改为：
+GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on iommu=pt"
+#amd cpu改为：
+GRUB_CMDLINE_LINUX_DEFAULT="quiet amd_iommu=on iommu=pt"
+#更新grub
+update-grub
+----
+
+----
+#用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
+#最后一行6.2及以上内核不需要
+vfio
+vfio_iommu_type1 
+vfio_pci
+vfio_virqfd 
+----
