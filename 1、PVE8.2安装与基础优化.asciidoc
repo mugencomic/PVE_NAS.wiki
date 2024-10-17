@@ -11,18 +11,20 @@ http://weyo.me/pages/techs/linux-time-setting/[Linux 系统时间配置]
 ----
 同时我建议在装系统前，插好所有的PCIE设备。否则后续增加PCIE设备时，因PCIE设备顺序问题，会导致原先虚拟网卡绑定的网口错位，获取不到IP，进而无法进入管理口等严重问题。
 
-*第一步修改DNS以及换源*
-
-在图形界面中无法设置我主路由AdguardHome的DNS服务，DNS设为主路由的话会上不了网，因此直接填上运营商和8.8.4.4。
-换源借助
+以下三步基础优化可以在Pve_Source工具一键完成，Pve_Source的下载使用参考
 https://bbs.x86pi.cn/thread?topicId=20[pve_source]
-的帮助，以下语句为省流，免去注册回复的麻烦
+的帮助，使用这个语句可以免去注册回复的麻烦
 ----
 #一键安装
 wget -q -O /root/pve_source.tar.gz 'https://bbs.x86pi.cn/file/topic/2023-11-28/file/01ac88d7d2b840cb88c15cb5e19d4305b2.gz' && tar zxvf /root/pve_source.tar.gz 
 #打开，以后也会用到
 /root/./pve_source
 ----
+打开pve_source后按提示选择对应下方几项优化项目执行即可，当发现没效果、出错时，再在下面找对应语句替代执行，原理一样。
+
+*第一步修改DNS以及换源*
+
+在图形界面中无法设置我主路由AdguardHome的DNS服务，DNS设为主路由的话会上不了网，因此直接填上运营商和8.8.4.4。
 根据提示更换软件源和订阅即可，我这里只有阿里云好用。很多教程会使用中科大和清华源，此二者均需要GPG密钥否则会失败。若有需要可以自行查找
 用pve_source更新源简单快捷，实在没用就用以下方法替换源
 参考
@@ -86,3 +88,4 @@ vfio_iommu_type1
 vfio_pci
 vfio_virqfd 
 ----
+
