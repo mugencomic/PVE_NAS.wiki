@@ -65,6 +65,7 @@ lvextend -l +100%FREE -r pve/root
 然后在图形界面上，数据中心-存储-删除local-lvm。然后调整local，允许存放所有类型的内容。
 
 *第三步开启IOMMU、加载虚拟化模块*
+
 这一步是显卡直通、网卡各种硬件直通的前置条件
 ----
 #用winSCP打开/etc/default/grub找到这一行
