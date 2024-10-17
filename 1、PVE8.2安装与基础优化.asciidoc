@@ -9,7 +9,11 @@ http://weyo.me/pages/techs/linux-time-setting/[Linux 系统时间配置]
 #硬件时钟与系统时钟同步
  hwclock –hctosys
 ----
-同时我建议在装系统前，插好所有的PCIE设备。否则后续增加PCIE设备时，因PCIE设备顺序问题，会导致原先虚拟网卡绑定的网口错位，获取不到IP，进而无法进入管理口等严重问题。
+同时我建议
+*在装系统前，插好所有的PCIE设备。*
+否则后续增加PCIE设备时，因PCIE设备顺序问题，会导致原先虚拟网卡绑定的网口错位，获取不到IP，进而无法进入管理口等严重问题。
+此外，由于准备SATA控制器是直通给NAS虚拟机用的，因此在PVE挂载、存放数据到SATA硬盘中都会导致NAS开机后出问题，*避免在PVE操作挂载任何一块SATA硬盘。*
+
 
 以下三步基础优化可以在Pve_Source工具一键完成，Pve_Source的下载使用参考
 https://bbs.x86pi.cn/thread?topicId=20[pve_source]
