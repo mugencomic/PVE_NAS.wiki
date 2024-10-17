@@ -1,27 +1,11 @@
-为了让个应用可以调用N卡的驱动正常工作，不仅要安装依赖和对应vGPU驱动，还要改好IOMMU等设置实现vGPU的硬件直通
+如果要在宿主机也使用英伟达显卡的CUDA、解码器等功能，需要在宿主机安装英伟达驱动。在此基础上。如果想要将一张显卡分割成几张给多台机，驱动还要选择vGPU专用的类型。
+还要改好IOMMU等设置实现vGPU的硬件直通
 主要参考
 https://post.smzdm.com/p/a90w8kz7/[什么值得买这篇文章]
 ，仅为方便也将涉及的代码贴出来
 需注意，当下PVE8.2使用6.8的内核貌似有问题，在进行此操作前，考虑要不切换内核至6.5。再进行后续操作
 ----
-#用winSCP打开/etc/default/grub找到这一行
-GRUB_CMDLINE_LINUX_DEFAULT="quiet"
-#intel cpu 改为：
-GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on iommu=pt"
-#amd cpu改为：
-GRUB_CMDLINE_LINUX_DEFAULT="quiet amd_iommu=on iommu=pt"
-#更新grub
-update-grub
-----
 
-----
-#用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
-#最后一行6.2及以上内核不需要
-vfio
-vfio_iommu_type1 
-vfio_pci
-vfio_virqfd 
-----
 
 ----
 #用winSCP打开/etc/modprobe.d/blacklist.conf，追加屏蔽的驱动
