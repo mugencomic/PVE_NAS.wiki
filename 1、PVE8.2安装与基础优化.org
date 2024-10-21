@@ -152,6 +152,8 @@ update-grub
 =initcall_blacklist=sysfb_init=
 ，参考
 [[https://wiki.tozo.info/books/server/page/proxmox-gpu-passthrough][来源]]
+以及
+[[https://www.cnblogs.com/MAENESA/p/18005241][这里]]
 
 #+BEGIN_QUOTE
 #用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
