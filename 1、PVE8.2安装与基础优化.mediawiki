@@ -3,12 +3,16 @@
 要注意如果你使用了较老旧的主板，留意下主板纽扣电池可能已经没电。众所周知旧主板使用易失型储存BIOS，电池没电会使得主板时钟错误。这会导致PVE内即便校准了时间，Linux可能还会从BIOS读取时间导致时间错误。时间错误带来一系列问题就是获取软件源时证书过期而失败、以及频繁掉登录。这个问题一度卡住我半天来排查，因此建议老旧主板换一颗主板电池（主要纽扣电池也很便宜，和汽车钥匙通用）。
 假设你遇到了时间校准问题，参考
 http://weyo.me/pages/techs/linux-time-setting/[Linux 系统时间配置]
+
+
 ----
+
+
 #设置硬件时钟 通用的设置格式：hwclock/clock --set --date=“月/日/年 时：分：秒”   
  hwclock --set --date="09/17/2003 13:26:00"
 #硬件时钟与系统时钟同步
  hwclock –hctosys
-----
+
 同时我建议
 *在装系统前，插好所有的PCIE设备。*
 否则后续增加PCIE设备时，因PCIE设备顺序问题，会导致原先虚拟网卡绑定的网口错位，获取不到IP，进而无法进入管理口等严重问题。
@@ -36,7 +40,7 @@ wget -q -O /root/pve_source.tar.gz 'https://bbs.x86pi.cn/file/topic/2023-11-28/f
 https://www.bilibili.com/read/cv31841352/[这里的语句]
 
 如果对Linux文本编辑不熟，使用winSCP之类的软件直接对文档进行windows式的编辑效率会高很多。留意bookworm是PVE8的底层系统Debian12的代号，其他教程这个代号不同的话则无法使用。
-----
+
 cat>/etc/apt/sources.list <<EOF 
 deb https://mirrors.aliyun.com/debian/ bookworm main non-free non-free-firmware contrib
 deb-src https://mirrors.aliyun.com/debian/ bookworm main non-free non-free-firmware contrib
@@ -54,8 +58,8 @@ nano /etc/apt/sources.list.d/ceph.list
 deb https://mirrors.ustc.edu.cn/proxmox/debian/ceph-quincy/ bookworm no-subscription
 #备份替换现有的ceph
 cp /usr/share/perl5/PVE/CLI/pveceph.pm /usr/share/perl5/PVE/CLI/pveceph.pm_back sed -i 's|http://download.proxmox.com|https://mirrors.ustc.edu.cn/proxmox|g' /usr/share/perl5/PVE/CLI/pveceph.pm
-----
-*第二步IPV6修正、合并默认的分区*
+
+# 第二步IPV6修正、合并默认的分区
 
 在pve_source工具中，还可以进行IPV6相关的修正，这对远程云游戏、远程访问媒体、BT等都有用，必须进行，按提示进行即可。
 此外，趁还没有开始下载镜像和建立任何虚拟机之前，顺便参考
@@ -74,11 +78,15 @@ lvextend -l +100%FREE -r pve/root
 *第三步开启IOMMU、加载虚拟化模块*
 
 这一步是显卡直通、网卡各种硬件直通的前置条件
+如果像本案例的双显卡，则开启IOMMU时需要留意IOMMU分组的问题，否则直通硬件时，虚拟机将同一分组的PCIE设备一并占用导致各种问题
+以下GRUB_CMDLINE_LINUX_DEFAULT参数中，pcie_acs_override=downstream可以强制不分组
+{{{dmesg | grep iommu}}}
+
 ----
 #用winSCP打开/etc/default/grub找到这一行
 GRUB_CMDLINE_LINUX_DEFAULT="quiet"
 #intel cpu 改为：
-GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on iommu=pt"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet intel_iommu=on iommu=pt initcall_blacklist=sysfb_init pcie_acs_override=downstream"
 #amd cpu改为：
 GRUB_CMDLINE_LINUX_DEFAULT="quiet amd_iommu=on iommu=pt"
 #更新grub
@@ -92,5 +100,9 @@ vfio
 vfio_iommu_type1 
 vfio_pci
 vfio_virqfd 
+----
+
+
+
 ----
 
