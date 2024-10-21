@@ -146,6 +146,13 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet amd_iommu=on iommu=pt"
 update-grub
 #+END_QUOTE
 
+一些教程用
+=video=vesafb:off video=efifb:off=
+这个参数禁止PVE载入显卡，现在的版本内核则换成了
+=initcall_blacklist=sysfb_init=
+，参考
+[[https://wiki.tozo.info/books/server/page/proxmox-gpu-passthrough][来源]]
+
 #+BEGIN_QUOTE
 #用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
 
