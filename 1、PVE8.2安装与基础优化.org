@@ -166,15 +166,14 @@ update-grub
 #+BEGIN_QUOTE
 #用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
 
-#最后一行6.2及以上内核不需要
-
 vfio
 
 vfio_iommu_type1 
 
 vfio_pci
-
-vfio_virqfd 
 #+END_QUOTE
 
+其他教程里会加的
+=vfio_virqfd=
+其实也已经不需要，PVE8不支持了
 
