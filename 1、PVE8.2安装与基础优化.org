@@ -177,3 +177,38 @@ vfio_pci
 =vfio_virqfd=
 其实也已经不需要，PVE8不支持了
 
+#+BEGIN_QUOTE
+更新内核
+
+update-initramfs -u -k all
+
+重启
+
+reboot
+#+END_QUOTE
+更新内核报错时在下一页有解决方法
+
+重启完后，通过
+=dmesg | grep -e DMAR -e IOMMU=
+可以检查IOMMU是否开启，通过
+=dmesg | grep -i vfio=
+检查VFIO模块是否加载，
+[[https://forum.proxmox.com/threads/pci-gpu-passthrough-on-proxmox-ve-8-installation-and-configuration.130218/][参考来源]]
+
+另外使用
+=dmesg | grep 'remapping'=
+检查平台是否支持interrupt remmaping（中断映射），这个特性使两台用着不同直通设备以及CPU核心的虚拟机，他们的设备产生的中断可以隔离不影响彼此。
+根据
+[[https://pve.proxmox.com/wiki/PCI_Passthrough#Verify_IOMMU_interrupt_remapping_is_enabled][官方文档]]
+，不支持此特性的话直通设备过去会出现报错
+#+BEGIN_QUOTE
+Failed to assign device "[device name]": Operation not permitted
+
+Interrupt Remapping hardware not found, passing devices to unprivileged domains is insecure.
+#+END_QUOTE
+按上面那个命令没有输出对应结果时，则按此方法解决
+#+BEGIN_QUOTE
+#用winSCP打开或新建/etc/modprobe.d/iommu_unsafe_interrupts.conf，加入
+
+options vfio_iommu_type1 allow_unsafe_interrupts=1
+#+END_QUOTE
