@@ -124,9 +124,12 @@ lvextend -l +100%FREE -r pve/root
 =GRUB_CMDLINE_LINUX_DEFAULT=
 参数中，
 =pcie_acs_override=downstream=
-可以强制不分组，使用
+可以重新分组（基本上一个设备一组），使用
 =dmesg | grep iommu=
-命令查询iommu分组状态（开启iommu之后才能看到）
+命令查询iommu分组状态（开启iommu之后才能看到），假如输出的分组列表里，看到你想直通给不同虚拟机的硬件没有处在同一组，说明不需要
+=pcie_acs_override=downstream=
+
+在过去的一些版本，需要重编译PVE内核才能实现重新分组，现版本只需加上这个参数即可。
 
 #+BEGIN_QUOTE
 #用winSCP打开/etc/default/grub找到这一行
@@ -154,6 +157,11 @@ update-grub
 [[https://wiki.tozo.info/books/server/page/proxmox-gpu-passthrough][来源]]
 以及
 [[https://www.cnblogs.com/MAENESA/p/18005241][这里]]
+。在我的实践下，用
+=initcall_blacklist=sysfb_ini=
+可以在打开win11时看到Proxmox标启动画面，且在PVE开机时比另一句更早地消失画面。它的作用是PVE启动时加载驱动屏蔽列表，PVE7.2以后取代了
+=video=vesafb:off video=efifb:off=
+的作用（后者也有用，只不过没那么好）。然而很多旧教程自然是不会更新的，折腾PVE难免就要踩这种版本坑。
 
 #+BEGIN_QUOTE
 #用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
