@@ -39,6 +39,12 @@ lspci -nn
 options vfio-pci ids=1245:4f5a,1002:aad8 
 ----
 
+以下可选项，据说是防报错崩溃但同样未验证
+----
+#用winSCP打开或新建/etc/modprobe.d/kvm.conf文件，添加
+options kvm ignore_msrs=1 report_ignored_msrs=0"
+----
+
 最后执行内核更新的命令
 ----
 #更新内核
