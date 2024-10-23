@@ -4,13 +4,11 @@
 
 1. 网络设置
 
-一般教程会在路由器wan地址做DDNS，然后本质外网访问域名跳到路由器（通过ipv6协议），然后路由器做端口转发、或socat做IP6-IP4转发。
+一般教程会在路由器wan地址做DDNS，然后本质外网访问域名跳到路由器（通过ipv6协议），然后路由器做端口转发、或socat做IP6-IP4转发。软路由基本是必须的
 
-这一篇
-[博客](https://www.dolingou.com/article/configure-openwrt-ipv6-ddns-lan-devices)
-则在DDNS-GO中，使用
-`ip -6 neigh | awk '/客户端mac地址/{print $1}' | awk '/240/'`
-语句，增添配置让路由器对内网设备也进行DDNS。我尝试过失败了，获取到的地址与实际不符。相关DDNS的教学中我发现ikuai是可以实现给局域网设备DDNS的，openwrt软路由则没有其他的教学了。本文还是采取第一种常规思路做穿透。
+更简捷的方式，直接在win上部署DDNS服务（如
+[DDNS-GO](https://github.com/jeessy2/ddns-go)
+），设好参数开机运行即可。外网设备直访本机ipv6地址，不需要路由器IP6-4转发了。
 
 在win11虚拟机安装好sunshine后，network设置里打开upnp。
 
