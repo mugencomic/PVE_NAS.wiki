@@ -13,6 +13,7 @@
 [DDNS-GO](https://github.com/jeessy2/ddns-go)
 ，结合
 >INTERF=br-lan; SUFFIX="6dcb:1863:2bd1:b28f"; ip -6 addr show dev $INTERF | awk '/inet6/ && !/fe80::|deprecated/ {print $2}' | cut -d':' -f1-4 | sed "s/$/:$SUFFIX/"
+
 命令获取局域网内win虚拟机的地址，其中
 `6dcb:1863:2bd1:b28f`
 为虚拟机ipv6地址后缀，是由mac地址固定生成。
