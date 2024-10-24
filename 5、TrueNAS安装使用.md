@@ -29,3 +29,6 @@ transmission嫌他界面太粗糙，truenas改GUI又有点麻烦，方便点选�
 2. 应用设置里最好网络类型选Host，这样udnp转发最容易成功，BT下载才会有速度
 
 3. 默认没有tracker，建立任务之前先在webUI加好tracker。参考
+[普通tracker](https://github.com/ngosang/trackerslist)
+、
+[ipv6tracker](https://raw.githubusercontent.com/miyurusankalpa/IPv6Data/master/bittorrent/trackers.txt)
