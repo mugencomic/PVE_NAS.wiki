@@ -9,17 +9,21 @@
 
 1. 网络设置
 
-一般教程会在路由器wan地址做DDNS，然后本质外网访问域名跳到路由器（通过ipv6协议），然后路由器做端口转发、或socat做IP6-IP4转发。软路由基本是必须的
-
-更简捷的方式，直接在win上部署DDNS服务（如
+一般教程会在路由器wan地址做DDNS，然后本质外网访问域名跳到路由器（通过ipv6协议），然后路由器做端口转发、或socat做IP6-IP4转发。软路由基本是必须的，openwrt下使用
 [DDNS-GO](https://github.com/jeessy2/ddns-go)
-），设好参数开机运行即可。外网设备直访本机ipv6地址，不需要路由器IP6-4转发了。
+，结合
+>INTERF=br-lan; SUFFIX="6dcb:1863:2bd1:b28f"; ip -6 addr show dev $INTERF | awk '/inet6/ && !/fe80::|deprecated/ {print $2}' | cut -d':' -f1-4 | sed "s/$/:$SUFFIX/"
+命令获取局域网内win虚拟机的地址，其中
+`6dcb:1863:2bd1:b28f`
+为虚拟机ipv6地址后缀，是由mac地址固定生成。
+
+更简捷的方式，直接在win上部署DDNS-GO，设好参数开机运行即可。外网设备直访本机ipv6地址，不需要路由器IP6-4转发了。
 
 在win11虚拟机安装好sunshine后，network设置里打开upnp。
 
 至于打不打开ipv6，在这里应该不重要。毕竟没有为虚拟机的地址单独做DDNS，我们无法直接访问到win11的ipv6地址。回到openwrt，找到socat设置下ip4to6的转发。默认需要的端口如下
 
-我的openwrt还要额外地在防火墙把对应的端口都打开
+我的openwrt还要额外地在防火墙把对应的端口都打开，如果没有为win虚拟机单独做DDNS，访问的是路由器，防火墙应该是接受入站。而如果访问的是win虚拟机的域名，则防火墙类型应该设为接受转发。
 > sunshine需要用到3个UDP端口分别传音视频和控制信号，还有一个TCP控制对接握手。
 >
 >UDP 5353, 47998, 47999, 48000, 48002, 48010
