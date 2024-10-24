@@ -1,6 +1,11 @@
 现在绝大多数家庭都没有ipv4公网，只有ipv6公网。手机移动网络（包括手机发出的热点）也有ipv6。IPV6方便、低成本为串流建立了良好的基础。使用上述两款软件进行串流并使用openwrt设置网络。皎月连更快捷方便但已经开始收费，倒也不贵可以作为以下搞不定时的一个备选
 
-考虑到会有手机串流的需求，这就会涉及虚拟分辨率的问题。sunshine原版不支持，国内有基地版sunshine能够满足，因此建议部署之前了解下国内版本，直接安装，省去卸载普通版本的麻烦。
+考虑到会有手机串流的需求，这就会涉及虚拟分辨率的问题。sunshine原版不支持，国内有基地版sunshine能够满足，因此建议部署之前了解下
+[国内版本](https://github.com/qiin2333/Sunshine-Foundation)
+，直接安装，省去卸载普通版本的麻烦。
+
+同时配套的还有加强的
+[Moonlight](https://github.com/qiin2333/moonlight-android/releases/tag/shortcut)
 
 1. 网络设置
 
