@@ -33,6 +33,8 @@ transmission嫌他界面太粗糙，truenas改GUI又有点麻烦，方便点选�
 、
 [ipv6tracker](https://raw.githubusercontent.com/miyurusankalpa/IPv6Data/master/bittorrent/trackers.txt)
 
+4.从24.04升级上来的话，无论怎么修改，QB部署都会秒失败不断循环。解决办法是，把QB的congfig区映射的数据集删了重建个新的数据集（最好这个数据集是它独享别干扰到其他应用）。然后重装QB
+
 **7.安装MT-PHOTO**
 
 我使用的相册软件是MT，系统升级到24.10之后MT暂时就没在官方应用列表了。不过用24.10自带的类Docker Compose一瞬间就能重新部署回来，只要config和upload两个映射没搞错就行。
