@@ -1,4 +1,4 @@
-24.10.RC（RC为抢先体验版）开始docker回归，这里简单记录以下部署TrueNAS的要点
+24.10.RC（RC为抢先体验版）开始docker回归，24.04没法用docker，功能性太低了。所以从这篇文章开始接触的，直接从24.10开始搞。由于应用内核从K3S变回docker，如果让系统从24.04升级上来，旧的应用基本都是各种bug频出。所幸docker部署只要映射的盘没丢，所有配置都能复原。还是强烈建议从24.10往后的新系统开始搞。这里简单记录以下部署TrueNAS的要点
 
 **1. IP设置**
 
@@ -12,7 +12,7 @@ TrueNAS的应用数据并不存放在所谓的系统盘，因此系统盘不需�
 **3. 安装NVidia的vGPU驱动**
 
 24.10起系统就不再预装NVidia驱动，而是在UI界面让用户选择安装。在24.10以后，进行第二步时即可勾选NVidia支持，自动下载驱动。24.4以前则是自带驱动。
-在我的首次测试时，24.10分配vGPU显卡给trueNAS无法安装驱动，只能留给之后再做验证。
+但vGPU是不支持的，分配vGPU显卡给trueNAS无法安装驱动，目前也没看到有其他人成功。
 
 **4.创建角色与角色组**
 
@@ -32,3 +32,11 @@ transmission嫌他界面太粗糙，truenas改GUI又有点麻烦，方便点选�
 [普通tracker](https://github.com/ngosang/trackerslist)
 、
 [ipv6tracker](https://raw.githubusercontent.com/miyurusankalpa/IPv6Data/master/bittorrent/trackers.txt)
+
+**7.安装MT-PHOTO**
+
+我使用的相册软件是MT，系统升级到24.10之后MT暂时就没在官方应用列表了。不过用24.10自带的类Docker Compose一瞬间就能重新部署回来，只要config和upload两个映射没搞错就行。
+
+**8.安装PLEX**
+
+我用的媒体影音系统是PLEX，升级后就不认显卡，添加显卡报错，部署报错。解决办法就是卸了plex，重新安装一个，在安装界面分配好显卡就行。plex需要映射一个系统配置区和媒体文件区，最后transcode区是存放解码时的缓存的，可以直接指定放内存，十分凶残。
