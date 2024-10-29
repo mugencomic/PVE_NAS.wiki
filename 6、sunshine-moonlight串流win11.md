@@ -24,11 +24,11 @@
 在win11虚拟机安装好sunshine后，network设置里打开upnp。
 
 在路由器还要把防火墙对应的端口都打开，**如果没有为win虚拟机单独做DDNS，访问的是路由器，防火墙应该是接受入站。而如果访问的是win虚拟机的域名，则防火墙类型应该设为接受转发。**
+
+![使用端口](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/sunshine_port.jpg?raw=true)
 > sunshine需要用到3个UDP端口分别传音视频和控制信号，还有一个TCP控制对接握手。
 >
->UDP 5353, 47998, 47999, 48000, 48002, 48010
->
->额外还有两个端口应该是对应webUI的，这些不开启转发也不影响。
+>UDP 47998, 47999, 48000, 48002
 >
 >TCP 47984, 47989, 48010
 
