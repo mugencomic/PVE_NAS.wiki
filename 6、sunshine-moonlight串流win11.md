@@ -9,19 +9,37 @@
 
 1. 网络设置
 
+* DDNS方法一
+
 一般教程会在路由器wan地址做DDNS，然后本质外网访问域名跳到路由器（通过ipv6协议），然后路由器做端口转发、或socat做IP6-IP4转发。软路由基本是必须的，openwrt下使用
 [DDNS-GO](https://github.com/jeessy2/ddns-go)
+或者
+[Lucky大吉插件](https://github.com/gdy666/lucky)
+（后者是socat+DDNS+webhook+证书管理综合插件）
 ，结合
 >INTERF=br-lan; SUFFIX="6dcb:1863:2bd1:b28f"; ip -6 addr show dev $INTERF | awk '/inet6/ && !/fe80::|deprecated/ {print $2}' | cut -d':' -f1-4 | sed "s/$/:$SUFFIX/"
 
 命令获取局域网内win虚拟机的地址，其中
 `6dcb:1863:2bd1:b28f`
-为虚拟机ipv6地址后缀，是由mac地址固定生成。之后要在socat，做IPV6协议到IPV4协议的转发，转到win11固定的ipv4内网地址。
+为虚拟机ipv6地址后缀，是由mac地址固定生成。使用此方法DDNS的前提条件是
+**路由的IPV6后缀（于lan口高级设定中）设定为eui64**
+，如此设置时设备获得的ipv6地址仅前缀会变动，后缀固定为各自网卡MAC生成的64位地址。
+
+若不想如此设置，通过命令获得局域网ipv6地址是行不通的。
+
+
+* DDNS方法二
 
 **更简捷的方式，直接在win上部署DDNS-GO，设好参数开机运行即可。**
 外网设备直访本机ipv6地址，不需要路由器IP6-4转发了。
 
-在win11虚拟机安装好sunshine后，network设置里打开upnp。
+* 端口转发一：uPnp
+
+在win11虚拟机安装好sunshine后，network设置里打开upnp。路由也要开启upnp功能否则BT等服务跑不动。
+
+运气好的状况下，通过ipv6访问win11主机，能看到路由upnp界面活动的端口出现数个新端口。
+
+之后要在socat，做IPV6协议到IPV4协议的转发，转到win11固定的ipv4内网地址。
 
 在路由器还要把防火墙对应的端口都打开，**如果没有为win虚拟机单独做DDNS，访问的是路由器，防火墙应该是接受入站。而如果访问的是win虚拟机的域名，则防火墙类型应该设为接受转发。**
 
