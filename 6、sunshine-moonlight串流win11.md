@@ -8,7 +8,7 @@
 
 同时配套的还有加强的
 [Moonlight](https://github.com/qiin2333/moonlight-android/releases/tag/shortcut)
-，监控面板更加迷你，多一些好用的功能，强烈推荐
+，监控面板更加迷你，多一些好用的功能，也能单独使用，强烈推荐
 
 1. 网络设置
 
