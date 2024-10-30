@@ -28,7 +28,7 @@
 
 ![SLAAC和DHCPv6](https://github.com/onemarcfifty/cheat-sheets/blob/main/networking/dhcp_slaac.jpg)
 
-此图展现了终端设备与路由器在各种设置组合下，究竟是通过SLAAC还是DHCP获取地址，感兴趣可以看看
+此图展现了终端设备与路由器在各种设置组合下，究竟是通过SLAAC还是DHCP获取地址，感兴趣可以看看。（美国人打×相当于我们的打✔）
 
 >两种服务机制都可以让设备获得ipv6地址，SLAAC是即插即用，方便大量设备接入。之所以还要配两种服务，是因为各种设备兼容性不同导致的，如果设备没出现拿不到地址的问题，DHCPv6禁用都没差别。所以不用纠结视频教程这方面的差异，关键的SLAAC打开了就OK了。
 >
