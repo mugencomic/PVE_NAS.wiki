@@ -55,6 +55,6 @@
 
 以openclash为例，
 [参考七尺宇的视频](https://www.youtube.com/watch?v=PvvJpcA_IXE)
->
->
+>#插件设置>ipv6设置>允许ipv6类型DNS解析  ✔
+
 
