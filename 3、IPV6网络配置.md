@@ -41,8 +41,9 @@
 >
 >#DHCP/DNS>高级设置>过滤ipv6AAAA记录 × 影响路由器内置的Dnsmasq，如果已经重定向到其他DNS服务器，以其他服务内的设置为准。
 >
->以ADGuardHome为例
->DNS设置>（拉到最下面）禁用ipv6地址的解析  ×  
+>#以ADGuardHome为例
+>
+>#DNS设置>（拉到最下面）禁用ipv6地址的解析  ×  
  
 >如果开启了passwall、openclash之类的，是否代理ipv6流量还需要额外设置，根据实际情况来。正常来说只要DNS没乱搞，即便走ipv6也不会慢。实在搞不明白，关闭代理ipv6访问墙外就没问题了。
 
