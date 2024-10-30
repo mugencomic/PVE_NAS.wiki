@@ -51,7 +51,9 @@
 >#DNS设置>（拉到最下面）禁用ipv6地址的解析  ×  
  
 4.和翻墙软件共存
-如果开启了passwall、openclash之类的，是否代理ipv6流量还需要额外设置，根据实际情况来。正常来说只要DNS没乱搞，即便走ipv6也不会慢。以openclash为例，
+如果开启了passwall、openclash之类的，是否代理ipv6流量还需要额外设置，根据实际情况来。正常来说只要DNS没乱搞，即便走ipv6也不会慢。
+
+以openclash为例，
 [参考七尺宇的视频](https://www.youtube.com/watch?v=PvvJpcA_IXE)
 >
 >
