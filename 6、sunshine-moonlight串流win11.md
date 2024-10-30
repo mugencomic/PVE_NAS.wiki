@@ -44,11 +44,20 @@ openwrt下使用
 
 通常防火墙规则写个ipv6地址，地址一变就失效了。所以应对前缀会变化的ipv6地址，运用写掩码的方式让端口转发持续有效。
 
+以常见的64位后缀为例，假设win虚拟机的IP地址为
+`AABB:CCDD:EEFF:1122`
+（每组前面有0的时候可以省略0，因此某些MAC地址转换后看起来少一位）
+
+那么写防火墙规则的时候，可以使用掩码
+`::AABB:CCDD:EEFF:1122/-64`
+代表后缀是这个IP，前面添加任意64位前缀的ipv6地址。端口转发一定要加IP才能正确工作，LAN区域任意是找不到你的。
 
 ![使用端口](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/sunshine_port.jpg?raw=true)
-> sunshine需要用到3个UDP端口分别传音视频和控制信号，还有一个TCP控制对接握手。
+
+![](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/port_forward.png?raw=true)
+> sunshine需要用到一下六个端口，图为防火墙配置完后的样子
 >
->UDP 47998, 47999, 48000, 48002
+>UDP 47998, 47999, 48000
 >
 >TCP 47984, 47989, 48010
 
