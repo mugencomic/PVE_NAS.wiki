@@ -10,11 +10,21 @@
 [Moonlight](https://github.com/qiin2333/moonlight-android/releases/tag/shortcut)
 ，监控面板更加迷你，多一些好用的功能，也能单独使用，强烈推荐
 
+通过长时间的折腾，我总结出一个串流win较为靠谱的设置流程，参考
+[知乎这篇文章](https://www.zhihu.com/question/631057336/answer/3298113720)
+
 1. 网络设置
+
+* 让windows生成固定后缀的ipv6地址
+
+在win虚拟机中，管理员模式打开powershell，输入
+`Set-NetIPv6Protocol -RandomizeIdentifiers Disabled`
+
+这样windows开机生成的地址就遵从MAC地址特征，后缀会固定，这是后续防火墙设置转发的关键。
 
 * DDNS方法一
 
-一般教程会在路由器wan地址做DDNS，然后本质外网访问域名跳到路由器（通过ipv6协议），然后路由器做端口转发、或socat做IP6-IP4转发。软路由基本是必须的，openwrt下使用
+openwrt下使用
 [DDNS-GO](https://github.com/jeessy2/ddns-go)
 或者
 [Lucky大吉插件](https://github.com/gdy666/lucky)
@@ -24,29 +34,16 @@
 
 命令获取局域网内win虚拟机的地址，其中
 `6dcb:1863:2bd1:b28f`
-为虚拟机ipv6地址后缀，是由mac地址固定生成。使用此方法DDNS的前提条件是
-**路由的IPV6后缀（于lan口高级设定中）设定为eui64**
-，如此设置时设备获得的ipv6地址仅前缀会变动，后缀固定为各自网卡MAC生成的64位地址。
-
-若不想如此设置，通过命令获得局域网ipv6地址是行不通的。
-
+为虚拟机ipv6地址后缀，是由mac地址固定生成。上一步操作让win生成的ipv6地址带有固定的后缀，让这一步在路由DDNS成为可能
 
 * DDNS方法二
 
-**更简捷的方式，直接在win上部署DDNS-GO，设好参数开机运行即可。**
-外网设备直访本机ipv6地址，不需要路由器IP6-4转发了。
+直接在win上部署DDNS-GO，设好参数开机运行即可。省去输入命令这一步骤，但多了设置开机计划任务和安装DDNS-GO步骤，按需取舍。推荐第一种。
 
-* 端口转发一：uPnp
+* 端口转发
 
-在win11虚拟机安装好sunshine后，network设置里打开upnp。路由也要开启upnp功能否则BT等服务跑不动。
+通常防火墙规则写个ipv6地址，地址一变就失效了。所以应对前缀会变化的ipv6地址，运用写掩码的方式让端口转发持续有效。
 
-运气好的状况下，通过ipv6访问win11主机，能看到路由upnp界面活动的端口出现数个新端口。upnp不受防火墙限制，不用额外设置防火墙是最舒服的
-
-* 端口转发二：手动设置转发
-
-之后要在socat，做IPV6协议到IPV4协议的转发，转到win11固定的ipv4内网地址。
-
-在路由器还要把防火墙对应的端口都打开，**如果没有为win虚拟机单独做DDNS，访问的是路由器，防火墙应该是接受入站。而如果访问的是win虚拟机的域名，则防火墙类型应该设为接受转发。**
 
 ![使用端口](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/sunshine_port.jpg?raw=true)
 > sunshine需要用到3个UDP端口分别传音视频和控制信号，还有一个TCP控制对接握手。
