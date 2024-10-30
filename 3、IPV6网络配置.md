@@ -39,7 +39,7 @@
 >
 >默认SLAAC不会通告ipv6 DNS服务器，没有ipv6 DNS服务器并不影响DNS的AAAA解析因为ipv4的DNS也可以解析AAAA记录，访问ipv6网站没问题。唯一差别可能就是testipv6会有一个黄色的标。使用ADGuard之类的服务劫持了DNS的话，一样可以在服务里部署ipv6的DNS服务器，纯属多余。仅记住最关键的设置，DHCP高级设置里，取消勾选“过滤ipv6 AAAA记录”即可。尽量少操作DNS，就能避免最多的翻车点。之所以配置ADGuardHome，也是为了查询统计DNS解析记录方便，而非去广告。
 >
->#DHCP/DNS>高级设置>过滤ipv6AAAA记录 ×
+>#DHCP/DNS>高级设置>过滤ipv6AAAA记录 × 影响路由器内置的Dnsmasq，如果已经重定向到其他DNS服务器，应该是以其他服务内的设置为准。
 
 >如果开启了passwall、openclash之类的，是否代理ipv6流量还需要额外设置，根据实际情况来。正常来说只要DNS没乱搞，即便走ipv6也不会慢。实在搞不明白，关闭代理ipv6访问墙外就没问题了。
 
