@@ -36,6 +36,8 @@ openwrt下使用
 `6dcb:1863:2bd1:b28f`
 为虚拟机ipv6地址后缀，是由mac地址固定生成。上一步操作让win生成的ipv6地址带有固定的后缀，让这一步在路由DDNS成为可能
 
+但某些情况下虚拟机的这个地址不在路由表里
+
 * DDNS方法二
 
 直接在win上部署DDNS-GO，设好参数开机运行即可。省去输入命令这一步骤，但多了设置开机计划任务和安装DDNS-GO步骤，按需取舍。推荐第一种。
@@ -53,7 +55,7 @@ openwrt下使用
 代表后缀是这个IP，前面添加任意64位前缀的ipv6地址。端口转发一定要加IP才能正确工作，LAN区域任意是找不到你的。
 
 ![使用端口](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/sunshine_port.jpg?raw=true)
-
+![](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/example.png?raw=true)
 ![](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/port_forward.png?raw=true)
 > sunshine需要用到一下六个端口，图为防火墙配置完后的样子
 >
