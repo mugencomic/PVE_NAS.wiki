@@ -38,7 +38,7 @@ openwrt下使用
 `6dcb:1863:2bd1:b28f`
 为虚拟机ipv6地址后缀，是由mac地址固定生成。上一步操作让win生成的ipv6地址带有固定的后缀，让这一步在路由DDNS成为可能
 
-**电脑通过SLAAC获得的地址无法通过命令提取到，只能使用方法二**
+**貌似电脑通过SLAAC获得的地址无法通过命令提取到，测试命令返回空。只能使用方法二**
 
 * DDNS方法二
 
@@ -59,11 +59,15 @@ openwrt下使用
 ![使用端口](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/sunshine_port.jpg?raw=true)
 ![](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/example.png?raw=true)
 ![](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/port_forward.png?raw=true)
-> sunshine需要用到一下六个端口，图为防火墙配置完后的样子
+> sunshine需要用到以下六个端口，图为防火墙配置完后的样子
 >
 >UDP 47998, 47999, 48000
 >
 >TCP 47984, 47989, 48010
+
+* 防火墙
+
+通过这种方式连接设备需要win的防火墙打开对应的端口
 
 2. moonlight端设置
 
