@@ -72,6 +72,7 @@ openwrt下使用
 如果突然出现了被拦，在win里搜索“防火墙”找到
 **高级安全Windows Defender防火墙**
 ，重新添加sunshine的入站规则即可。
+![](https://github.com/mugencomic/PVE_NAS/blob/wiki_image/windows%E9%98%B2%E7%81%AB%E5%A2%99.png?raw=true)
 
 2. moonlight端设置
 
