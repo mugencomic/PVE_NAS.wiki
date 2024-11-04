@@ -78,6 +78,13 @@ update-initramfs -k all -u
 ----
 reboot
 ----
+使用
++lspci -v+
+可以检查列出的设备是否加载进了vfio模块，正确的话设备信息里会有这一句
+----
+Kernel driver in use: vfio-pci
+----
+
 以上即可完成显卡直通的所有准备工作，之后在虚拟机添加硬件，选PCIE设备即可。
 
 
