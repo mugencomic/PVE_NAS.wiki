@@ -154,8 +154,6 @@ update-grub
 这个参数禁止PVE载入显卡，现在的版本内核则换成了
 =initcall_blacklist=sysfb_init=
 ，参考
-[[https://wiki.tozo.info/books/server/page/proxmox-gpu-passthrough][来源]]
-以及
 [[https://www.cnblogs.com/MAENESA/p/18005241][这里]]
 。在我的实践下，用
 =initcall_blacklist=sysfb_ini=
