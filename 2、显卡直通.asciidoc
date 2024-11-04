@@ -10,7 +10,7 @@ https://qiedd.com/669.html[双显卡案例]
 https://pve.proxmox.com/wiki/PCI_Passthrough[官方文档]
 教程里的做法。
 
-但需要注意以下两个点
+但需要注意以下几点
 
 1. 与GVT-g这种核显直通玩法不兼容，即便按照GVT-g的教程操作，我这里实测GVT-g依然没有加载
 
