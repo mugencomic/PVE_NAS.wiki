@@ -16,7 +16,7 @@ https://pve.proxmox.com/wiki/PCI_Passthrough[官方文档]
 https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Code_43_while_Resizable_Bar_is_turned_on_in_the_bios[这篇文章]
 所述，主板开启resizable-Bar的时候，支持此特性的显卡（30系及以后N卡、5000系及以后A卡）在虚拟机中代码43。其实还有一些奇奇怪怪报43的可能性，例如我的核显用此方式直通给windows也会报43，无法使用。
 ----
-#用winSCP打开/etc/modprobe.d/blacklist.conf，追加屏蔽的驱动
+#用winSCP打开/etc/modprobe.d/pve-blacklist.conf，追加屏蔽的驱动
 #原理是让PVE开机无法占用显卡，尽可能地排除PVE宿主的影响
 #NVidia显卡添加如下
 blacklist nouveau
