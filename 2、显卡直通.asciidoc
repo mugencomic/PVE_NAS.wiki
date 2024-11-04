@@ -1,10 +1,6 @@
 许多PVE教程都讲过显卡直通相关的内容，直通最大程度地减少虚拟时的性能损耗。在没有串流的影响下，测试2080S的3dmark TS得分也达到了11000分的标准，损耗几乎没有。列出一些我认为比较好的文字参考教程。
 
-https://linkzz.org/posts/pve-igd-passthrough/#51-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81vbios[添加记录]
-
 https://foxi.buduanwang.vip/virtualization/pve/561.html/[佛西的博客]
-，
-https://qiedd.com/669.html[双显卡案例]
 
 这些直通的做法本质上，就是屏蔽PVE宿主的驱动，不让PVE内部调用显卡。而是启动PVE内部的vfio模块，将PCIe设备加载到vfio中，分配给虚拟机。也是
 https://pve.proxmox.com/wiki/PCI_Passthrough[官方文档]
@@ -85,3 +81,6 @@ reboot
 以上即可完成显卡直通的所有准备工作，之后在虚拟机添加硬件，选PCIE设备即可。
 
 在windows下，推荐安装fancontrol来对显卡进行风扇管理。目的就是待机时尽量风扇停转，而性能释放时风扇给力转。显卡默认bios一般不会这么调教，但使用场景是串流时，这就比较有必要了。（注意一些显卡的风扇本身不支持停转）
+
+额外参考：关于10代核显修改vBIOS进行直通
+https://linkzz.org/posts/pve-igd-passthrough/#51-%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81vbios[添加记录]
