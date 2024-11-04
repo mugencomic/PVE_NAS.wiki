@@ -172,11 +172,11 @@ vfio_pci
 其实也已经不需要，PVE8不支持了
 
 #+BEGIN_QUOTE
-更新内核
+#更新内核
 
 update-initramfs -u -k all
 
-重启
+#重启
 
 reboot
 #+END_QUOTE
