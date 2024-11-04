@@ -42,7 +42,7 @@ lspci -nn
 #用winSCP打开/etc/modprobe.d/vfio.conf文件，插入这一行
 #注意1245:4f5a,1002:aad8为示例，实际有多少组得根据上一命令查询的结果而定
 #例如我的2080S查询到了四个设备，这里就要填4组，每组之间用逗号隔开
-#隔一个空格再加上disable_vga=1，禁止显示但我貌似不需要。
+#句末隔一个空格再加上disable_vga=1，禁止显示但我貌似不需要。
 
 options vfio-pci ids=1245:4f5a,1002:aad8 
 ----
