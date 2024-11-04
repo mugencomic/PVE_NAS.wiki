@@ -26,14 +26,14 @@ transmission嫌他界面太粗糙，truenas改GUI又有点麻烦，方便点选�
 
 1. QB的默认账号是admin，但初始密码是在部署时打在logs日志里的，得自己去找（应用界面找日志点查看），英语不好的话找得可能就痛苦了。登录进webUI后在里面改好密码。
 
-2. 应用设置里最好网络类型选Host，这样udnp转发最容易成功，BT下载才会有速度
+2. 应用设置里最好网络类型选Host，这样upnp映射最容易成功，BT下载才会有速度
 
 3. 默认没有tracker，建立任务之前先在webUI加好tracker。参考
 [普通tracker](https://github.com/ngosang/trackerslist)
 、
 [ipv6tracker](https://raw.githubusercontent.com/miyurusankalpa/IPv6Data/master/bittorrent/trackers.txt)
 
-4. 从24.04升级上来的话，无论怎么修改，QB部署都会秒失败不断循环。解决办法是，把QB的congfig区映射的数据集删了重建个新的数据集（最好这个数据集是它独享别干扰到其他应用）。然后重装QB
+4. truenas的QB比较幽默的一点是，download与config文件夹做了重复映射，download文件夹本身就处在config文件夹内部。映射不对的时候，会导致报错无限重启服务。此外映射额外的存储空间也要设置对应的权限，否则下载报权限错误。
 
 **7.安装MT-PHOTO**
 
@@ -41,4 +41,6 @@ transmission嫌他界面太粗糙，truenas改GUI又有点麻烦，方便点选�
 
 **8.安装PLEX**
 
-我用的媒体影音系统是PLEX，升级后就不认显卡，添加显卡报错，部署报错。解决办法就是卸了plex，重新安装一个，在安装界面分配好显卡就行。plex需要映射一个系统配置区和媒体文件区，最后transcode区是存放解码时的缓存的，可以直接指定放内存，十分凶残。
+我用的媒体影音系统是PLEX，升级后就不认显卡，添加显卡报错，部署报错。解决办法就是卸了plex，重新安装一个，在安装界面分配好显卡就行。每次修改显卡分配的设置，都需要重装……
+
+plex需要映射一个系统配置区和媒体文件区，最后transcode区可以选择映射到内存并指定可使用的内存大小，充分发挥大内存媒体库的优势。
