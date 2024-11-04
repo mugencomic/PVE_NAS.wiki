@@ -146,7 +146,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet amd_iommu=on iommu=pt"
 
 #更新grub
 
-update-grub
+proxmox-boot-tool refresh
 #+END_QUOTE
 
 一些教程用
