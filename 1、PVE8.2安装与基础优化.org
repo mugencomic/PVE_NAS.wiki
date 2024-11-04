@@ -156,11 +156,6 @@ proxmox-boot-tool refresh
 =initcall_blacklist=sysfb_init=
 ，参考
 [[https://www.cnblogs.com/MAENESA/p/18005241][这里]]
-。在我的实践下，用
-=initcall_blacklist=sysfb_ini=
-可以在打开win11时看到Proxmox标启动画面，且在PVE开机时比另一句更早地消失画面。它的作用是PVE启动时加载驱动屏蔽列表，PVE7.2以后取代了
-=video=vesafb:off video=efifb:off=
-的作用（后者也有用，只不过没那么好）。然而很多旧教程自然是不会更新的，折腾PVE难免就要踩这种版本坑。
 
 #+BEGIN_QUOTE
 #用winSCP打开/etc/modules，加入这几行，下次开机时会启动对应虚拟化模块
