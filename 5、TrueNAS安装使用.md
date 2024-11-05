@@ -33,7 +33,9 @@ transmission嫌他界面太粗糙，truenas改GUI又有点麻烦，方便点选�
 、
 [ipv6tracker](https://raw.githubusercontent.com/miyurusankalpa/IPv6Data/master/bittorrent/trackers.txt)
 
-4. truenas的QB比较幽默的一点是，download与config文件夹做了重复映射，download文件夹本身就处在config文件夹内部。映射不对的时候，会导致报错无限重启服务。此外映射额外的存储空间也要设置对应的权限，否则下载报权限错误。
+4. truenas的QB比较幽默的一点是，download与config文件夹做了重复映射，download文件夹本身就处在config文件夹内部。映射不对的时候，会导致报错无限重启服务。
+
+5. 一般来说QB用的存储空间也是打算用来SMB共享给各个设备用的，QB的用户和群组ID设定为上述第四步创建用于SMB分享的用户和群组，这样QB挂载使用这些空间才不会报权限错误。
 
 **7.安装MT-PHOTO**
 
