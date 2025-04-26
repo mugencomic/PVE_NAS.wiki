@@ -18,9 +18,9 @@ TrueNAS的应用数据并不存放在所谓的系统盘，因此系统盘不需�
 24.10起系统就不再预装NVidia驱动，而是在UI界面让用户选择安装。在24.10以后，进行第二步时即可勾选NVidia支持，自动下载驱动。24.4以前则是自带驱动。
 但vGPU是不支持的，分配vGPU显卡给trueNAS无法安装驱动，目前也没看到有其他人成功。
 
-**4.创建角色与角色组**
+**4.创建角色与角色组，开启SMB共享**
 
-创建一个角色和角色组，密码设得简单好记，方便用于SMB共享
+创建一个角色和角色组，密码设得简单好记，方便用于SMB共享。设定SMB共享的数据集时，权限记得勾选“递归应用权限”再保存，否则使用这个SMB共享时，点击子文件夹会无法打开。
 
 **5.创建剩余存储池和数据集**
 
@@ -59,3 +59,27 @@ plex需要映射一个系统配置区和媒体文件区，最后transcode区可�
 > 网络》启用中转  ×
 
 这里取消中转是因为PLEX的优先度有问题，ipv4直连不通就会通过plex在cloudfare的服务器节点中转，速度慢也不美观。遇到网络不好的时候直接卡死，APP卡LOGO。我们有ipv6就根本不需要中转。
+
+1. 部署metatube方便刮削小姐姐
+
+网上教程并不多，
+[官方WIKI](https://metatube-community.github.io/wiki/plugin-installation/)
+有各个媒体应用的插件安装方式，部署方式也简单，但实践中truenas使用Docker-Compose部署报错，又无法命令行方式部署docker，无奈之下采用自定义应用的方式部署，以下为当前版本的设置截图
+
+![](https://github.com/mugencomic/PVE_NAS/blob/cd2b689ba90193a0dc780f4906a82c18347e617b/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-04-27%20001353.png)
+
+![](https://github.com/mugencomic/PVE_NAS/blob/cd2b689ba90193a0dc780f4906a82c18347e617b/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-04-27%20001404.png)
+
+![](https://github.com/mugencomic/PVE_NAS/blob/cd2b689ba90193a0dc780f4906a82c18347e617b/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-04-27%20001418.png)
+
+宿主端口（上图15000）可设置为任意不冲突端口
+
+![](https://github.com/mugencomic/PVE_NAS/blob/cd2b689ba90193a0dc780f4906a82c18347e617b/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-04-27%20001433.png)
+
+创建meta专用的数据集，并通过smb共享或命令行mkdir事先在meta下建好config文件夹用以挂载/config。这里会存放设置与数据库
+
+至此本地后端部署已完成，在插件设置中，将上述部署后端的地址（部署在truenas时就是http://
+_truenas的IP_
+加端口）填写入metatube的API server一栏即可。
+**本地访问使用http，**
+下方的很多媒体信息类型按需求取消，用不到那么多信息。
